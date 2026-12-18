@@ -3,7 +3,7 @@ name: Deploy Jekyll site to Pages
 # Define the events that will trigger this workflow
 on:
   push:
-    branches: ["master"] # Runs on pushes to the master branch
+    branches: ["main"]
   workflow_dispatch:      # Allows manual triggering from the Actions tab
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Supports the Ruby version pinned in .ruby-version
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,13 +25,8 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3.5'  # Ruby version 3.3.5
           bundler-cache: true     # Cache installed gems
           cache-version: 0
-
-      # Step to upgrade RubyGems
-      - name: Upgrade RubyGems
-        run: gem update --system 3.3.5
 
       - name: Setup Pages
         id: pages
